@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produits</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page">
+    <header class="page-head">
+        <h1>Produits</h1>
+        <a class="btn btn-primary" th:href="@{/produits/nouveau}">Ajouter un produit</a>
+    </header>
+
+    <p class="alert alert-ok" th:if="${message}" th:text="${message}" role="status"></p>
+    <p class="alert alert-err" th:if="${erreur}" th:text="${erreur}" role="alert"></p>
+
+    <div class="empty" th:if="${#lists.isEmpty(produits)}">
+        <p>Aucun produit pour le moment.</p>
+        <a class="btn btn-primary" th:href="@{/produits/nouveau}">Ajouter le premier produit</a>
+    </div>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(produits)}">
+        <table>
+            <thead>
+            <tr>
+                <th>Code</th>
+                <th>Nom</th>
+                <th class="num">Prix</th>
+                <th class="actions">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${produits}">
+                <td th:text="${p.code}">1</td>
+                <td th:text="${p.nom}">Clavier</td>
+                <td class="num"
+                    th:text="${#numbers.formatDecimal(p.prix, 1, 'WHITESPACE', 2, 'COMMA')} + ' MAD'">199,00 MAD</td>
+                <td class="actions">
+                    <a class="btn btn-ghost" th:href="@{/produits/{c}/modifier(c=${p.code})}">Modifier</a>
+                    <form class="inline" method="post"
+                          th:action="@{/produits/{c}/supprimer(c=${p.code})}"
+                          onsubmit="return confirm('Supprimer ce produit ?');">
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

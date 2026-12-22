@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${modeEdition} ? 'Modifier le produit' : 'Nouveau produit'">Produit</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="page page-narrow">
+    <header class="page-head">
+        <h1 th:text="${modeEdition} ? 'Modifier le produit' : 'Nouveau produit'">Nouveau produit</h1>
+    </header>
+
+    <form method="post" class="form" th:object="${produit}"
+          th:action="${modeEdition} ? @{/produits/{c}/modifier(c=${produit.code})} : @{/produits}">
+
+        <div class="field">
+            <label for="code">Code</label>
+            <input id="code" type="number" th:field="*{code}" th:readonly="${modeEdition}"
+                   th:classappend="${#fields.hasErrors('code')} ? 'invalid'">
+            <p class="error" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></p>
+        </div>
+
+        <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" type="text" th:field="*{nom}"
+                   th:classappend="${#fields.hasErrors('nom')} ? 'invalid'">
+            <p class="error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></p>
+        </div>
+
+        <div class="field">
+            <label for="prix">Prix (MAD)</label>
+            <input id="prix" type="number" step="0.01" min="0" th:field="*{prix}"
+                   th:classappend="${#fields.hasErrors('prix')} ? 'invalid'">
+            <p class="error" th:if="${#fields.hasErrors('prix')}" th:errors="*{prix}"></p>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"
+                    th:text="${modeEdition} ? 'Enregistrer les modifications' : 'Ajouter le produit'">Enregistrer</button>
+            <a class="btn btn-ghost" th:href="@{/produits}">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>
