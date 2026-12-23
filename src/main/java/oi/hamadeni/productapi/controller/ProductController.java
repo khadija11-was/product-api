@@ -2,6 +2,7 @@ package oi.hamadeni.productapi.controller;
 
 import oi.hamadeni.productapi.model.Produit;
 import oi.hamadeni.productapi.service.IService;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -58,6 +59,7 @@ public class ProductController {
     }
 
     // ---------- Modification ----------
+    //@PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/produits/{code}/modifier")
     public String formModification(@PathVariable Integer code,
                                    Model model,

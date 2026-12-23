@@ -10,6 +10,11 @@
 <main class="page page-narrow">
     <header class="page-head">
         <h1 th:text="${modeEdition} ? 'Modifier le produit' : 'Nouveau produit'">Nouveau produit</h1>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn-logout">
+                Déconnexion
+            </button>
+        </form>
     </header>
 
     <form method="post" class="form" th:object="${produit}"
